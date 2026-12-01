@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Himachal - Discover the beauty, mountains, valleys and adventures of Himachal Pradesh.">
+<title>Explore Himachal | Find Your Mountains</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --green: #183d32;
+  --green2: #285d49;
+  --cream: #f6f5ef;
+  --orange: #d99b62;
+  --dark: #202923;
+  --white: #ffffff;
+  --muted: #737b74;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+a { text-decoration:none; color:inherit; }
+button { font-family:inherit; cursor:pointer; }
+img { display:block; width:100%; object-fit:cover; }
+.container { width:min(1180px, 90%); margin:auto; }
+
+/* NAVBAR */
+.navbar {
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  padding:20px 0; color:white; transition:.35s;
+}
+.navbar.scrolled {
+  background:rgba(246,245,239,.97); color:var(--green);
+  padding:13px 0; box-shadow:0 5px 25px #0000000c;
+  backdrop-filter:blur(12px);
+}
+.nav-inner { display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:1.4px; font-size:17px; }
+.logo-icon { font-size:24px; color:var(--orange); }
+.nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
+.nav-links a { font-size:13px; font-weight:600; transition:.25s; }
+.nav-links a:hover { color:var(--orange); }
+.nav-cta {
+  background:var(--orange); color:#fff !important; padding:12px 20px;
+  border-radius:30px; transition:.3s;
+}
+.nav-cta:hover { background:#bf7d44; transform:translateY(-2px); }
+.menu-toggle { display:none; border:0; background:none; color:inherit; font-size:23px; }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; align-items:center; position:relative;
+  background:
+  linear-gradient(90deg,rgba(10,24,19,.72),rgba(10,24,19,.12)),
+  linear-gradient(0deg,rgba(10,24,19,.35),transparent 45%),
+  url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=90') center/cover;
+  color:white;
+}
+.hero-content { padding-top:90px; max-width:720px; }
+.eyebrow { text-transform:uppercase; letter-spacing:4px; font-size:11px; color:#f1c08d; font-weight:700; margin-bottom:22px; }
+.hero h1 {
+  font-family:'Playfair Display',serif; font-size:clamp(48px,7vw,88px);
+  line-height:1.07; font-weight:500; margin-bottom:25px;
+}
+.hero h1 span { color:#e5b27f; font-style:italic; }
+.hero p { color:#f0f1ed; line-height:1.9; font-size:16px; max-width:510px; margin-bottom:32px; }
+.hero-buttons { display:flex; gap:14px; flex-wrap:wrap; }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:15px 24px; border-radius:40px; font-size:13px; font-weight:700;
+  transition:.3s; border:1px solid transparent;
+}
+.btn-primary { background:var(--orange); color:white; }
+.btn-primary:hover { background:#bd804b; transform:translateY(-3px); }
+.btn-outline { border-color:#ffffff88; color:white; background:#ffffff10; backdrop-filter:blur(5px); }
+.btn-outline:hover { background:white; color:var(--green); }
+.hero-note {
+  position:absolute; bottom:55px; right:6%;
+  border-left:1px solid #ffffff88; padding-left:18px;
+}
+.hero-note strong { display:block; font-family:'Playfair Display',serif; font-size:26px; }
+.hero-note span { font-size:11px; color:#e5e7df; }
+
+/* GENERAL SECTIONS */
+section { padding:100px 0; }
+.section-head { margin-bottom:45px; }
+.section-head.center { text-align:center; }
+.section-head .eyebrow { color:var(--green2); margin-bottom:15px; }
+.section-head h2 {
+  font-family:'Playfair Display',serif; font-size:clamp(34px,4.5vw,53px);
+  line-height:1.2; font-weight:500;
+}
+.section-head p { color:var(--muted); max-width:550px; line-height:1.8; margin-top:16px; font-size:14px; }
+.section-head.center p { margin:16px auto 0; }
+
+/* DESTINATIONS */
+.destinations { background:var(--cream); }
+.filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:30px; }
+.filter-btn {
+  border:1px solid #d9ddd4; padding:10px 19px; border-radius:30px;
+  background:transparent; font-size:12px; color:#59635a; transition:.25s;
+}
+.filter-btn.active,.filter-btn:hover { background:var(--green); color:white; border-color:var(--green); }
+.dest-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.dest-card {
+  background:white; border-radius:17px; overflow:hidden;
+  box-shadow:0 8px 28px #24392b0a; transition:.35s;
+}
+.dest-card:hover { transform:translateY(-7px); box-shadow:0 16px 35px #24392b18; }
+.dest-img { height:240px; overflow:hidden; position:relative; }
+.dest-img img { height:100%; transition:transform .6s; }
+.dest-card:hover img { transform:scale(1.07); }
+.dest-badge {
+  position:absolute; top:14px; left:14px; background:#ffffffed;
+  border-radius:20px; padding:7px 11px; font-size:10px; font-weight:700;
+}
+.dest-info { padding:19px; }
+.dest-info h3 { font-family:'Playfair Display',serif; font-size:23px; margin-bottom:8px; }
+.dest-info p { color:var(--muted); font-size:12px; line-height:1.7; min-height:43px; }
+.dest-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:17px; padding-top:14px; border-top:1px solid #eee; }
+.dest-bottom span { font-size:11px; color:var(--green2); font-weight:700; }
+.dest-bottom button {
+  width:35px; height:35px; border-radius:50%; background:var(--green);
+  border:0; color:white; transition:.3s;
+}
+.dest-bottom button:hover { background:var(--orange); transform:rotate(-35deg); }
+.no-results { grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); }
+
+/* ABOUT */
+.about { background:white; }
+.about-layout { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+.about-images { position:relative; min-height:510px; }
+.about-img1 {
+  position:absolute; left:0; top:0; width:75%; height:400px;
+  border-radius:160px 160px 12px 12px;
+}
+.about-img2 {
+  position:absolute; right:0; bottom:0; width:49%; height:250px;
+  border:8px solid white; border-radius:12px;
+}
+.about-text .eyebrow { color:var(--green2); }
+.about-text h2 { font-family:'Playfair Display',serif; font-size:clamp(36px,4vw,52px); font-weight:500; line-height:1.2; margin-bottom:24px; }
+.about-text h2 span { color:var(--green2); font-style:italic; }
+.about-text p { font-size:14px; line-height:2; color:var(--muted); margin-bottom:18px; }
+.stats { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:30px; }
+.stat { border-left:2px solid var(--orange); padding-left:15px; }
+.stat strong { display:block; font-family:'Playfair Display',serif; font-size:30px; color:var(--green); }
+.stat span { font-size:11px; color:var(--muted); }
+
+/* ADVENTURE */
+.adventure { background:var(--green); color:white; }
+.adventure .section-head .eyebrow { color:#e7b887; }
+.adventure .section-head p { color:#c0d0c6; }
+.adventure-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.adventure-card {
+  height:320px; position:relative; overflow:hidden; border-radius:15px;
+}
+.adventure-card img { height:100%; transition:transform .5s; }
+.adventure-card:hover img { transform:scale(1.08); }
+.adventure-card:after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#11281fdd,transparent 75%);
+}
+.adventure-content { position:absolute; bottom:24px; left:23px; right:23px; z-index:2; }
+.adventure-content i { color:#e8b27c; font-size:20px; margin-bottom:12px; }
+.adventure-content h3 { font-family:'Playfair Display',serif; font-size:25px; margin-bottom:7px; }
+.adventure-content p { font-size:12px; color:#d7e0d9; line-height:1.6; }
+
+/* EXPERIENCE */
+.experiences { background:var(--cream); }
+.experience-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.exp-card { border-radius:15px; overflow:hidden; background:white; }
+.exp-card img { height:220px; transition:.4s; }
+.exp-card:hover img { transform:scale(1.04); }
+.exp-card .exp-info { padding:19px; }
+.exp-info h3 { font-family:'Playfair Display',serif; font-size:22px; margin-bottom:9px; }
+.exp-info p { color:var(--muted); font-size:12px; line-height:1.7; }
+
+/* GALLERY */
+.gallery { background:white; }
+.gallery-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:13px;
+}
+.gallery-item { overflow:hidden; border-radius:12px; cursor:pointer; position:relative; }
+.gallery-item:nth-child(1) { grid-row:span 2; }
+.gallery-item:nth-child(4) { grid-row:span 2; }
+.gallery-item img { height:100%; transition:.5s; }
+.gallery-item:hover img { transform:scale(1.06); }
+.gallery-item:after {
+  content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0005,transparent 60%);
+}
+.gallery-item span { position:absolute; bottom:16px; left:17px; z-index:2; color:white; font-size:13px; font-weight:700; }
+
+/* PLAN */
+.plan { background:#e9eee7; }
+.plan-box { display:grid; grid-template-columns:1fr 1fr; gap:50px; background:white; padding:45px; border-radius:22px; }
+.plan-copy h2 { font-family:'Playfair Display',serif; font-size:44px; line-height:1.2; margin-bottom:20px; }
+.plan-copy p { color:var(--muted); font-size:14px; line-height:1.8; }
+.plan-copy img { height:270px; border-radius:13px; margin-top:25px; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group { display:flex; flex-direction:column; gap:8px; }
+.form-group.full { grid-column:1/-1; }
+.form-group label { font-size:11px; font-weight:700; color:#49544b; }
+.form-group input,.form-group select,.form-group textarea {
+  width:100%; padding:13px; border:1px solid #e2e5df; border-radius:9px;
+  background:#fbfcfa; font-family:inherit; font-size:12px; outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--green2); }
+.form-group textarea { resize:vertical; min-height:90px; }
+.form-submit { grid-column:1/-1; border:0; }
+.form-message { grid-column:1/-1; font-size:13px; padding:10px; border-radius:8px; display:none; }
+.form-message.success { display:block; color:#1c6843; background:#eaf6ed; }
+.form-message.error { display:block; color:#a33a32; background:#fff0ed; }
+
+/* NEWSLETTER */
+.newsletter { background:#203f32; color:white; padding:65px 0; }
+.newsletter-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.newsletter h2 { font-family:'Playfair Display',serif; font-size:37px; margin-bottom:10px; }
+.newsletter p { color:#cbd6cf; font-size:13px; }
+.news-form { display:flex; background:white; padding:6px; border-radius:40px; width:min(430px,100%); }
+.news-form input { border:0; outline:0; padding:12px 17px; flex:1; min-width:0; border-radius:40px; }
+.news-form button { border:0; background:var(--orange); color:white; padding:12px 19px; border-radius:40px; font-weight:700; }
+
+/* FOOTER */
+footer { background:#142d23; color:white; padding:60px 0 25px; }
+.footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px; }
+.footer-brand p { color:#bdccc2; font-size:12px; line-height:1.8; margin-top:18px; max-width:280px; }
+.footer-col h4 { font-size:13px; margin-bottom:20px; }
+.footer-col a { display:block; color:#bdccc2; font-size:12px; margin-bottom:13px; transition:.2s; }
+.footer-col a:hover { color:var(--orange); }
+.socials { display:flex; gap:10px; margin-top:20px; }
+.socials a { display:flex; align-items:center; justify-content:center; width:35px; height:35px; border-radius:50%; border:1px solid #ffffff30; margin:0; }
+.socials a:hover { background:var(--orange); }
+.footer-bottom { margin-top:40px; padding-top:20px; border-top:1px solid #ffffff20; display:flex; justify-content:space-between; color:#b8c5bd; font-size:11px; }
+
+/* MODAL */
+.modal {
+  position:fixed; inset:0; z-index:2000; display:none;
+  align-items:center; justify-content:center; padding:20px;
+  background:#000b; backdrop-filter:blur(5px);
+}
+.modal.show { display:flex; }
+.modal-box {
+  background:white; border-radius:17px; max-width:480px; width:100%;
+  overflow:hidden; position:relative; animation:pop .25s ease;
+}
+.modal-box img { height:260px; }
+.modal-body { padding:25px; }
+.modal-body h2 { font-family:'Playfair Display',serif; font-size:32px; margin-bottom:12px; }
+.modal-body p { font-size:13px; line-height:1.8; color:var(--muted); }
+.modal-close {
+  position:absolute; right:14px; top:14px; border:0; background:white;
+  border-radius:50%; width:38px; height:38px; font-size:18px; z-index:2;
+}
+.back-top {
+  position:fixed; right:22px; bottom:22px; z-index:500;
+  width:43px; height:43px; border:0; border-radius:50%;
+  background:var(--orange); color:white; display:none; box-shadow:0 4px 15px #0002;
+}
+.back-top.visible { display:block; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(25px); transition:opacity .7s, transform .7s; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+@keyframes pop { from { transform:scale(.94); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+  .dest-grid { grid-template-columns:repeat(2,1fr); }
+  .about-layout { gap:35px; }
+  .adventure-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:700px) {
+  section { padding:75px 0; }
+  .navbar { padding:17px 0; }
+  .logo { font-size:14px; }
+  .menu-toggle { display:block; }
+  .nav-links {
+    display:none; position:absolute; top:100%; left:5%; width:90%;
+    background:var(--cream); color:var(--green); padding:22px;
+    border-radius:14px; box-shadow:0 12px 30px #0002;
+    flex-direction:column; align-items:stretch; gap:20px;
+  }
+  .nav-links.open { display:flex; }
+  .nav-links a { display:block; padding:5px; }
+  .nav-links .nav-cta { text-align:center; }
+  .hero { min-height:90vh; background-position:58% center; }
+  .hero-content { padding-top:70px; }
+  .hero h1 { font-size:54px; }
+  .hero p { font-size:14px; }
+  .hero-note { bottom:25px; right:5%; }
+  .section-head h2 { font-size:38px; }
+  .dest-grid { gap:13px; }
+  .dest-img { height:180px; }
+  .dest-info { padding:14px; }
+  .dest-info h3 { font-size:20px; }
+  .dest-info p { font-size:11px; }
+  .about-layout { grid-template-columns:1fr; }
+  .about-images { min-height:400px; }
+  .about-img1 { height:330px; }
+  .about-img2 { height:200px; }
+  .adventure-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .adventure-card { height:250px; }
+  .adventure-content { left:14px; bottom:15px; }
+  .adventure-content h3 { font-size:20px; }
+  .adventure-content p { font-size:10px; }
+  .experience-grid { grid-template-columns:1fr 1fr; gap:13px; }
+  .exp-card img { height:160px; }
+  .exp-info { padding:13px !important; }
+  .exp-info h3 { font-size:19px; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:160px; gap:9px; }
+  .plan-box { grid-template-columns:1fr; padding:24px; gap:30px; }
+  .plan-copy h2 { font-size:37px; }
+  .plan-copy img { height:220px; }
+  .form-grid { gap:13px; }
+  .newsletter-inner { flex-direction:column; align-items:flex-start; }
+  .newsletter h2 { font-size:33px; }
+  .footer-grid { gap:30px 20px; }
+  .footer-bottom { gap:12px; flex-direction:column; }
+}
+@media(max-width:420px) {
+  .dest-grid { grid-template-columns:1fr; }
+  .dest-img { height:240px; }
+  .adventure-grid { grid-template-columns:1fr; }
+  .adventure-card { height:300px; }
+  .experience-grid { grid-template-columns:1fr; }
+  .exp-card img { height:220px; }
+  .hero h1 { font-size:45px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-group.full { grid-column:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <i class="fa-solid fa-mountain-sun logo-icon"></i>
+      <span>EXPLORE HIMACHAL</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#adventures">Adventure</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#plan" class="nav-cta">Plan Your Trip <i class="fa-solid fa-arrow-right"></i></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-content reveal">
+    <div class="eyebrow">Discover the magic of the Himalayas</div>
+    <h1>Where Mountains<br>Meet <span>Your Soul.</span></h1>
+    <p>Escape to the mountains, discover hidden valleys, and experience the breathtaking beauty of Himachal Pradesh.</p>
+    <div class="hero-buttons">
+      <a href="#destinations" class="btn btn-primary">Explore Destinations <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#about" class="btn btn-outline">Our Story <i class="fa-solid fa-play"></i></a>
+    </div>
+  </div>
+  <div class="hero-note">
+    <strong>5,000+ ft</strong>
+    <span>Closer to heaven</span>
+  </div>
+</header>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Your next adventure awaits</div>
+      <h2>Find Your Perfect<br>Mountain Escape</h2>
+      <p>From peaceful valleys to snow-covered peaks, discover a place that feels like yours.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">All Destinations</button>
+      <button class="filter-btn" data-filter="adventure">Adventure</button>
+      <button class="filter-btn" data-filter="nature">Nature</button>
+      <button class="filter-btn" data-filter="culture">Culture</button>
+      <button class="filter-btn" data-filter="relax">Relaxation</button>
+    </div>
+
+    <div class="dest-grid" id="destGrid">
+      <!-- Cards generated using JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-layout">
+    <div class="about-images reveal">
+      <img class="about-img1" loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Himalayan mountains and forest">
+      <img class="about-img2" loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Mountain valley landscape">
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">A little about the mountains</div>
+      <h2>Some Places Are Seen.<br><span>Himachal Is Felt.</span></h2>
+      <p>There's a kind of magic in the mountains that words can't quite capture. The crisp morning air, the sound of rivers flowing through ancient valleys, and the warmth of people who welcome you like family.</p>
+      <p>Himachal is more than a destination. It's a feeling of freedom, a slower pace of life, and a reminder of how beautiful the world can be.</p>
+      <div class="stats">
+        <div class="stat"><strong>12+</strong><span>Beautiful Districts</span></div>
+        <div class="stat"><strong>100+</strong><span>Hidden Places</span></div>
+        <div class="stat"><strong>7+</strong><span>Major Valleys</span></div>
+        <div class="stat"><strong>∞</strong><span>Memories to Make</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVENTURE -->
+<section class="adventure" id="adventures">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">For the wild at heart</div>
+      <h2>Adventure Is Calling.</h2>
+      <p>Get your heart racing and your soul soaring. The mountains have a thousand ways to surprise you.</p>
+    </div>
+    <div class="adventure-grid">
+      <article class="adventure-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=85" alt="Hiking in mountains">
+        <div class="adventure-content"><i class="fa-solid fa-person-hiking"></i><h3>Trekking</h3><p>Find your path above the clouds.</p></div>
+      </article>
+      <article class="adventure-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=800&q=85" alt="Paragliding over mountains">
+        <div class="adventure-content"><i class="fa-solid fa-parachute-box"></i><h3>Paragliding</h3><p>Fly where the mountains meet the sky.</p></div>
+      </article>
+      <article class="adventure-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1530866495561-507c6f6e4e9e?auto=format&fit=crop&w=800&q=85" alt="River rafting">
+        <div class="adventure-content"><i class="fa-solid fa-water"></i><h3>River Rafting</h3><p>Ride the wild Himalayan waters.</p></div>
+      </article>
+      <article class="adventure-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=85" alt="Camping in nature">
+        <div class="adventure-content"><i class="fa-solid fa-campground"></i><h3>Camping</h3><p>Sleep under a million stars.</p></div>
+      </article>
+      <article class="adventure-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1544191696-1569307c6b85?auto=format&fit=crop&w=800&q=85" alt="Mountain biking adventure">
+        <div class="adventure-content"><i class="fa-solid fa-bicycle"></i><h3>Mountain Biking</h3><p>Explore trails less travelled.</p></div>
+      </article>
+      <article class="adventure-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=800&q=85" alt="Snow skiing">
+        <div class="adventure-content"><i class="fa-solid fa-person-skiing"></i><h3>Skiing</h3><p>Feel the winter rush in the snow.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="experiences">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Beyond the destination</div>
+      <h2>Make Memories,<br>Not Just Plans.</h2>
+      <p>It's the little moments that become your biggest memories.</p>
+    </div>
+    <div class="experience-grid">
+      <article class="exp-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85" alt="Mountain sunrise">
+        <div class="exp-info"><h3>Mountain Sunrise</h3><p>Wake up early and watch the first golden light touch the peaks.</p></div>
+      </article>
+      <article class="exp-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Mountain night">
+        <div class="exp-info"><h3>Under the Stars</h3><p>Spend a quiet night far away from city lights and noise.</p></div>
+      </article>
+      <article class="exp-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=85" alt="Mountain village">
+        <div class="exp-info"><h3>Village Stories</h3><p>Meet locals and discover the beautiful traditions of the hills.</p></div>
+      </article>
+      <article class="exp-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Traditional food">
+        <div class="exp-info"><h3>Local Flavours</h3><p>Discover Himachali food, homestyle cooking, and mountain cafés.</p></div>
+      </article>
+      <article class="exp-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=85" alt="Himalayan road">
+        <div class="exp-info"><h3>Mountain Road Trips</h3><p>Take the scenic route. Every turn reveals a new breathtaking view.</p></div>
+      </article>
+      <article class="exp-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=700&q=85" alt="Monastery architecture">
+        <div class="exp-info"><h3>Peaceful Monasteries</h3><p>Find peace in ancient monasteries and quiet prayer flags.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Captured in the Himalayas</div>
+      <h2>Little Glimpses of Paradise.</h2>
+      <p>Take a look at the beauty that awaits you.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Himalayan peaks"><span>Himalayan Peaks</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Mountain forests"><span>Forest Trails</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Nature"><span>Wild Nature</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85" alt="Mountain village"><span>Mountain Life</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=700&q=85" alt="Snow landscape"><span>Winter Dreams</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85" alt="Sunrise"><span>Golden Sunrise</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=85" alt="Trekking trail"><span>Adventure Trails</span></div>
+      <div class="gallery-item reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=85" alt="Camping outdoors"><span>Into the Wild</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIP PLANNER -->
+<section class="plan" id="plan">
+  <div class="container">
+    <div class="plan-box reveal">
+      <div class="plan-copy">
+        <div class="eyebrow">Let's make it happen</div>
+        <h2>Your Himalayan Journey Starts Here.</h2>
+        <p>Tell us what your dream mountain getaway looks like. Fill in the details and start planning your next adventure.</p>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Beautiful Himachal landscape">
+      </div>
+      <form id="tripForm" class="form-grid">
+        <div class="form-group">
+          <label for="fullName">Your Name</label>
+          <input id="fullName" name="name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <select id="destination" name="destination" required>
+            <option value="">Choose a destination</option>
+            <option>Manali</option><option>Shimla</option><option>Spiti Valley</option>
+            <option>Dharamshala</option><option>Kasol</option><option>Dalhousie</option>
+            <option>Kinnaur</option><option>Kullu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="travelDate">Travel Date</label>
+          <input id="travelDate" name="date" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="travelers">Travelers</label>
+          <select id="travelers" name="travelers">
+            <option>1 Traveler</option><option selected>2 Travelers</option><option>3 Travelers</option>
+            <option>4 Travelers</option><option>5 Travelers</option><option>6+ Travelers</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="travelStyle">Travel Style</label>
+          <select id="travelStyle" name="style">
+            <option>Adventure</option><option>Relaxation</option><option>Family</option>
+            <option>Couple</option><option>Backpacking</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your dream trip..."></textarea>
+        </div>
+        <button class="btn btn-primary form-submit" type="submit">Plan My Trip <i class="fa-solid fa-arrow-right"></i></button>
+        <div id="formMessage" class="form-message"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container newsletter-inner">
+    <div>
+      <h2>Get Lost in Inspiration.</h2>
+      <p>Stories, hidden gems, and travel inspiration delivered to your inbox.</p>
+    </div>
+    <form class="news-form" id="newsletterForm">
+      <input type="email" id="newsEmail" placeholder="Your email address" aria-label="Your email address" required>
+      <button type="submit">Subscribe <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><i class="fa-solid fa-mountain-sun logo-icon"></i> EXPLORE HIMACHAL</a>
+        <p>A journey to the mountains is a journey to yourself. Discover the magic, culture, and breathtaking beauty of Himachal Pradesh.</p>
+        <div class="socials">
+          <a href="https://instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://youtube.com/" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#destinations">Destinations</a>
+        <a href="#adventures">Adventure</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <a href="#destinations">Manali</a>
+        <a href="#destinations">Shimla</a>
+        <a href="#destinations">Spiti Valley</a>
+        <a href="#destinations">Kasol</a>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="#about">Our Story</a>
+        <a href="#plan">Plan Your Trip</a>
+        <a href="#gallery">Travel Gallery</a>
+        <a href="#home">Back to Home</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Explore Himachal. Made with <i class="fa-solid fa-heart" style="color:#d99b62"></i> in the mountains.</span>
+      <span>Travel. Explore. Feel Alive.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DESTINATION MODAL -->
+<div class="modal" id="destinationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <br>
+      <a href="#plan" class="btn btn-primary" id="modalPlan">Plan a Visit <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+// DESTINATION DATA
+const destinations = [
+  {
+    name:"Manali", category:"adventure", badge:"Adventure & Snow",
+    desc:"Pine forests, mountain cafés, river views and endless adventure.",
+    image:"https://images.unsplash.com/photo-1626621341517-bbf7b2e7d6e1?auto=format&fit=crop&w=900&q=85",
+    details:"Manali is a Himalayan escape filled with pine forests, mountain views, rivers, cafés and adventure. Explore Old Manali, visit nearby valleys, enjoy the local culture, and make time for nature."
+  },
+  {
+    name:"Shimla", category:"culture", badge:"Heritage & Nature",
+    desc:"Colonial charm, beautiful views and timeless mountain streets.",
+    image:"https://images.unsplash.com/photo-1597072360464-0a3b2f5c8c2b?auto=format&fit=crop&w=900&q=85",
+    details:"Shimla combines colonial architecture, forest walks, mountain scenery and lively streets. Discover Mall Road, explore historic buildings, and enjoy the peaceful atmosphere of the hills."
+  },
+  {
+    name:"Spiti Valley", category:"adventure", badge:"Road Trip",
+    desc:"A raw Himalayan landscape with ancient monasteries and dramatic roads.",
+    image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85",
+    details:"Spiti is a high-altitude cold desert with striking landscapes, quiet villages and centuries-old monasteries. It is a destination for thoughtful road trips, photography and cultural discovery."
+  },
+  {
+    name:"Dharamshala", category:"culture", badge:"Peace & Culture",
+    desc:"Mountain vibes, Tibetan culture, monasteries and peaceful forests.",
+    image:"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85",
+    details:"Dharamshala and McLeod Ganj offer Himalayan scenery, Tibetan culture, monasteries, cafés and forest trails. A wonderful place to slow down and experience a different rhythm."
+  },
+  {
+    name:"Kasol", category:"nature", badge:"Riverside Escape",
+    desc:"Riverside cafés, pine forests and laid-back backpacker energy.",
+    image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
+    details:"Kasol is a beautiful valley getaway beside the Parvati River. Enjoy forest walks, riverside views, local cafés and nearby villages. It is a popular base for exploring the Parvati Valley."
+  },
+  {
+    name:"Dalhousie", category:"relax", badge:"Quiet Retreat",
+    desc:"Quiet colonial hills, meadows, forests and scenic mountain walks.",
+    image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+    details:"Dalhousie is known for its quiet charm, pine-covered hills, old architecture and beautiful views. Explore nearby meadows and enjoy a slower mountain holiday."
+  },
+  {
+    name:"Kinnaur", category:"nature", badge:"Hidden Gem",
+    desc:"Apple orchards, dramatic valleys and beautiful Himalayan villages.",
+    image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+    details:"Kinnaur is a region of dramatic mountain scenery, river valleys, orchards and traditional villages. Travel slowly and appreciate the landscapes and local heritage."
+  },
+  {
+    name:"Kullu", category:"adventure", badge:"River & Valley",
+    desc:"Green valleys, river adventures and vibrant local culture.",
+    image:"https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=85",
+    details:"Kullu is known for its green valley, the Beas River, local traditions and outdoor experiences. Enjoy scenic drives, riverside moments and the surrounding mountain landscape."
+  }
+];
+
+// RENDER DESTINATIONS
+const destGrid = document.getElementById("destGrid");
+
+function renderDestinations(filter="all") {
+  const list = destinations.filter(d => filter === "all" || d.category === filter);
+  destGrid.innerHTML = "";
+
+  if (!list.length) {
+    destGrid.innerHTML = '<div class="no-results">No destinations found.</div>';
+    return;
+  }
+
+  list.forEach(d => {
+    const card = document.createElement("article");
+    card.className = "dest-card reveal visible";
+    card.innerHTML = `
+      <div class="dest-img">
+        <img loading="lazy" src="${d.image}" alt="${d.name}" onerror="this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'">
+        <span class="dest-badge">${d.badge}</span>
+      </div>
+      <div class="dest-info">
+        <h3>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div class="dest-bottom">
+          <span><i class="fa-solid fa-location-dot"></i> Himachal Pradesh</span>
+          <button aria-label="Explore ${d.name}" data-name="${d.name}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+        </div>
+      </div>`;
+    destGrid.appendChild(card);
+  });
+}
+renderDestinations();
+
+// FILTER BUTTONS
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelector(".filter-btn.active")?.classList.remove("active");
+    btn.classList.add("active");
+    renderDestinations(btn.dataset.filter);
+  });
+});
+
+// DESTINATION MODAL
+const modal = document.getElementById("destinationModal");
+function openModal(name) {
+  const d = destinations.find(item => item.name === name);
+  if (!d) return;
+  document.getElementById("modalImage").src = d.image;
+  document.getElementById("modalImage").alt = d.name;
+  document.getElementById("modalTitle").textContent = d.name;
+  document.getElementById("modalDescription").textContent = d.details;
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
+}
+destGrid.addEventListener("click", e => {
+  const button = e.target.closest("button[data-name]");
+  if (button) openModal(button.dataset.name);
+});
+document.getElementById("modalClose").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+document.getElementById("modalPlan").addEventListener("click", closeModal);
+
+// NAVBAR ON SCROLL
+const navbar = document.getElementById("navbar");
+const backTop = document.getElementById("backTop");
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 50);
+  backTop.classList.toggle("visible", window.scrollY > 450);
+});
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.innerHTML = navLinks.classList.contains("open")
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  });
+});
+document.addEventListener("click", e => {
+  if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+    navLinks.classList.remove("open");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }
+});
+
+// BACK TO TOP
+backTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+// REVEAL ANIMATION
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// TRIP FORM
+const tripForm = document.getElementById("tripForm");
+const formMessage = document.getElementById("formMessage");
+const travelDate = document.getElementById("travelDate");
+travelDate.min = new Date().toISOString().split("T")[0];
+
+tripForm.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!tripForm.checkValidity()) {
+    tripForm.reportValidity();
+    return;
+  }
+  formMessage.className = "form-message success";
+  formMessage.textContent = "Your demo trip request has been submitted locally! No data was sent to a server.";
+  tripForm.reset();
+  travelDate.min = new Date().toISOString().split("T")[0];
+});
+
+// NEWSLETTER
+document.getElementById("newsletterForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.getElementById("newsEmail");
+  if (!email.checkValidity()) {
+    email.reportValidity();
+    return;
+  }
+  alert("Thank you for subscribing! This is a demo — your email was not saved or sent.");
+  e.target.reset();
+});
+
+// FOOTER YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
